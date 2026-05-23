@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>美容室IGGY（イギー）／ 海老名・予約不要の美容室</title>
+<meta name="description" content="神奈川県海老名市の予約不要の美容室「IGGY（イギー）」。スキマ時間にフラッと寄れる、気ガルに気ラクにキレイになれる街の美容室。" />
+
+<!-- 作成日: 2026-05-23 ○ -->
+<!-- POPコミックLP（実店舗情報反映版）for 美容室IGGY -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bowlby+One&family=Reggae+One&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     IGGY - POP COMIC TEMPLATE (実店舗情報版)
+     ========================================================= */
+  :root{
+    --bg:           #fdf6e3;
+    --bg-paper:     #fffaf0;
+    --ink:          #1a1a1a;
+    --accent-red:   #ff3b3b;
+    --accent-pink:  #ff5ea8;
+    --accent-yellow:#ffd400;
+    --accent-blue:  #1ec0ff;
+    --accent-navy:  #1d2dbc;
+    --accent-green: #58d680;
+    --shadow:       6px 6px 0 var(--ink);
+    --shadow-sm:    3px 3px 0 var(--ink);
+    --shadow-lg:    10px 10px 0 var(--ink);
+    --radius:       14px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Zen Kaku Gothic New','Yusei Magic',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    overflow-x:hidden;
+    line-height:1.7;
+  }
+
+  /* 紙トーン背景：白地ドット素材をそのまま薄く全画面に重ねる */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:url("./追加素材/背景素材/ドット.png");
+    background-size:600px;
+    opacity:.85;
+    pointer-events:none;
+    z-index:0;
+    mix-blend-mode:multiply;
+  }
+
+  .pop-tag{
+    display:inline-block;background:var(--accent-yellow);
+    border:3px solid var(--ink);padding:.25em .9em;
+    font-family:'Reggae One','Bowlby One',sans-serif;
+    font-size:.95rem;letter-spacing:.05em;
+    box-shadow:var(--shadow-sm);
+    transform:rotate(-2deg);
+  }
+  .pop-tag.pink{background:var(--accent-pink);color:#fff;}
+  .pop-tag.blue{background:var(--accent-blue);color:#fff;}
+  .pop-tag.red{background:var(--accent-red);color:#fff;}
+
+  /* ============================
+     NAV
+     ============================ */
+  header.site-nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);color:#fff;
+    border-bottom:4px solid var(--ink);
+    box-shadow:0 4px 0 var(--accent-yellow);
+  }
+  .nav-inner{
+    max-width:1240px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 24px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    text-decoration:none;
+  }
+  .logo img{height:54px;width:auto;}
+  .logo-text{
+    font-family:'Bowlby One',sans-serif;
+    font-size:1.4rem;color:var(--accent-yellow);
+    letter-spacing:.04em;
+    line-height:1;
+  }
+  .logo-text small{
+    display:block;font-size:.55rem;
+    color:#fff;letter-spacing:.2em;margin-top:4px;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+  }
+  .nav-links{display:flex;gap:4px;list-style:none;}
+  .nav-links a{
+    display:block;padding:8px 13px;
+    color:#fff;text-decoration:none;
+    font-family:'Reggae One',sans-serif;
+    font-size:.9rem;letter-spacing:.04em;
+    border:2px solid transparent;border-radius:8px;
+    transition:.15s;
+  }
+  .nav-links a:hover{
+    background:var(--accent-yellow);color:var(--ink);
+    border-color:#fff;transform:rotate(-2deg);
+  }
+  .nav-cta{
+    background:var(--accent-pink);color:#fff;
+    font-family:'Bowlby One',sans-serif;
+    padding:9px 16px;border:3px solid #fff;
+    border-radius:30px;text-decoration:none;
+    box-shadow:3px 3px 0 var(--accent-yellow);
+    transition:.15s;font-size:.85rem;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent-yellow);}
+  .nav-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;}
+
+  /* ============================
+     HERO ─ 画像をそのまま主役（被せない）
+     ============================ */
+  .hero{
+    position:relative;
+    background:var(--bg);
+    background-image:url("./追加素材/背景素材/ドット.png");
+    background-size:500px;
+    background-blend-mode:multiply;
+    padding:32px 24px 24px;
+    z-index:2;
+  }
+  .hero-frame{
+    max-width:1180px;margin:0 auto;
+    border:5px solid var(--ink);
+    border-radius:16px;
+    box-shadow:var(--shadow-lg);
+    overflow:hidden;
+    background:#fff;
+  }
+  .hero-frame img{
+    display:block;width:100%;height:auto;
+  }
+  /* 画像の「上」には何も配置しない。装飾は画像の外側（左右余白の漫画素材）にのみ。 */
+  .hero-side-deco{
+    position:absolute;pointer-events:none;z-index:1;
+  }
+  .hero-side-deco img{display:block;width:100%;height:auto;}
+  .deco-left{left:-30px;top:80px;width:120px;opacity:.7;}
+  .deco-right{right:-20px;bottom:30px;width:140px;opacity:.7;}
+  @media (max-width: 960px){
+    .hero-side-deco{display:none;}
+  }
+
+  /* ============================
+     CTA セクション（ヒーロー直下）
+     ============================ */
+  .cta-primary{
+    position:relative;
+    padding:80px 24px;
+    background:var(--accent-yellow);
+    border-top:5px solid var(--ink);
+    border-bottom:5px solid var(--ink);
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta-primary::before{
+    content:"";position:absolute;inset:0;
+    background:url("./追加素材/背景素材/集中線横.png") center/cover no-repeat;
+    opacity:.18;mix-blend-mode:multiply;
+  }
+  .cta-primary-inner{position:relative;z-index:2;max-width:720px;margin:0 auto;}
+  .cta-primary h2{
+    font-family:'Reggae One',sans-serif;
+    font-size:clamp(1.8rem,4.6vw,2.8rem);
+    line-height:1.2;
+    color:var(--ink);
+    text-shadow:3px 3px 0 #fff, 5px 5px 0 var(--ink);
+    margin-bottom:24px;
+    white-space:nowrap;
+  }
+  .cta-primary .lead{
+    font-size:1.05rem;font-weight:900;
+    background:#fff;padding:14px 22px;
+    border:3px solid var(--ink);border-radius:14px;
+    box-shadow:var(--shadow-sm);
+    display:inline-block;margin-bottom:34px;
+  }
+  .cta-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  .btn-call, .btn-dm{
+    font-family:'Bowlby One',sans-serif;
+    font-size:1.05rem;letter-spacing:.06em;
+    padding:18px 26px;border-radius:50px;
+    text-decoration:none;border:4px solid var(--ink);
+    box-shadow:var(--shadow);
+    display:inline-flex;align-items:center;gap:10px;
+    transition:.15s;
+  }
+  .btn-call{background:var(--accent-red);color:#fff;}
+  .btn-call:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);}
+  .btn-dm{background:#fff;color:var(--ink);}
+  .btn-dm:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);background:var(--accent-pink);color:#fff;}
+  .btn-dm svg, .btn-call svg{width:22px;height:22px;}
+  .tel-num{
+    margin-top:24px;font-family:'Bowlby One',sans-serif;
+    font-size:2rem;color:var(--ink);
+    letter-spacing:.05em;
+  }
+  .tel-num small{display:block;font-size:.7rem;letter-spacing:.2em;font-weight:700;}
+
+  /* ============================
+     セクション共通
+     ============================ */
+  section{position:relative;z-index:2;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .sec-pad{padding:100px 24px;}
+  .sec-head{text-align:center;margin-bottom:60px;}
+  .sec-num{
+    font-family:'Bangers',cursive;
+    font-size:1.4rem;color:var(--accent-red);
+    letter-spacing:.3em;display:block;margin-bottom:8px;
+  }
+  .sec-title{
+    font-family:'Reggae One',sans-serif;
+    font-size:clamp(2rem,5vw,3.4rem);
+    color:var(--ink);
+    line-height:1.1;
+    display:inline-block;position:relative;
+    padding:0 20px;
+  }
+  .sec-title::before, .sec-title::after{
+    content:"";position:absolute;top:50%;
+    width:60px;height:6px;background:var(--ink);
+    transform:translateY(-50%);
+  }
+  .sec-title::before{right:100%;}
+  .sec-title::after{left:100%;}
+  .sec-sub{
+    margin-top:14px;font-weight:700;color:#555;
+    font-size:.95rem;letter-spacing:.1em;
+  }
+
+  /* ============================
+     CONCEPT
+     ============================ */
+  .concept{
+    position:relative;padding:120px 24px;
+    background:var(--bg);text-align:center;overflow:hidden;
+  }
+  .concept::before{
+    content:"";position:absolute;inset:0;
+    background:url("./追加素材/背景素材/集中線たて.png") center/cover no-repeat;
+    opacity:.22;mix-blend-mode:multiply;
+    animation:zoom-in 5s ease-in-out infinite alternate;
+  }
+  @keyframes zoom-in{
+    from{transform:scale(1)}to{transform:scale(1.07)}
+  }
+  .concept-inner{position:relative;z-index:2;max-width:900px;margin:0 auto;}
+  .concept-onomatope{
+    display:inline-block;
+    transform:rotate(-6deg);
+    margin-bottom:-30px;position:relative;z-index:3;
+  }
+  .concept-onomatope img{width:200px;height:auto;filter:drop-shadow(4px 4px 0 var(--accent-yellow));}
+  .concept-title{
+    font-family:'Reggae One',sans-serif;
+    font-size:clamp(2rem,6vw,4rem);
+    line-height:1.25;
+    background:#fff;display:inline-block;
+    padding:24px 40px;
+    border:5px solid var(--ink);
+    border-radius:16px;
+    box-shadow:var(--shadow-lg);
+  }
+  .concept-title em{color:var(--accent-red);font-style:normal;}
+  .concept-body{
+    margin-top:28px;font-size:1.1rem;font-weight:700;
+    background:rgba(255,255,255,.95);
+    padding:22px 26px;border:3px solid var(--ink);
+    border-radius:14px;box-shadow:var(--shadow-sm);
+    max-width:680px;margin-left:auto;margin-right:auto;
+  }
+  .concept-tags{margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+  /* ============================
+     MENU
+     ============================ */
+  .menu{
+    background:var(--bg-paper);
+    background-image:url("./追加素材/背景素材/ドット.png");
+    background-size:500px;
+    background-blend-mode:multiply;
+  }
+  .menu-cat{
+    margin-bottom:60px;
+  }
+  .menu-cat-head{
+    display:flex;align-items:center;gap:18px;margin-bottom:28px;
+  }
+  .menu-cat-label{
+    font-family:'Bowlby One',sans-serif;
+    font-size:2rem;
+    background:var(--ink);color:var(--accent-yellow);
+    padding:8px 22px;border:4px solid var(--ink);
+    box-shadow:var(--shadow-sm);
+    transform:rotate(-2deg);letter-spacing:.08em;
+  }
+  .menu-cat-label.red{background:var(--accent-red);color:#fff;}
+  .menu-cat-label.blue{background:var(--accent-blue);color:#fff;}
+  .menu-cat-label.pink{background:var(--accent-pink);color:#fff;}
+  .menu-cat-line{flex:1;height:5px;background:var(--ink);}
+  .menu-list{
+    background:#fff;border:4px solid var(--ink);
+    border-radius:14px;box-shadow:var(--shadow);
+    padding:8px 24px;
+  }
+  .menu-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:18px 4px;border-bottom:2px dashed #ccc;gap:16px;flex-wrap:wrap;
+  }
+  .menu-row:last-child{border-bottom:none;}
+  .menu-row .name{
+    font-family:'Reggae One',sans-serif;
+    font-size:1.15rem;flex:1;
+  }
+  .menu-row .price{
+    font-family:'Bowlby One',sans-serif;
+    font-size:1.4rem;color:var(--accent-red);
+    white-space:nowrap;
+  }
+  .menu-row .price small{font-size:.7rem;color:var(--ink);font-weight:700;margin-left:4px;}
+  .menu-note{
+    margin-top:14px;font-size:.85rem;color:#666;font-weight:700;
+    padding-left:8px;
+  }
+
+  /* ============================
+     STAFF
+     ============================ */
+  .staff{
+    background:var(--bg);position:relative;
+  }
+  .staff::before{
+    content:"";position:absolute;inset:0;
+    background:url("./追加素材/背景素材/集中線横.png") center/cover no-repeat;
+    opacity:.15;pointer-events:none;
+  }
+  .staff-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:34px;position:relative;z-index:2;
+  }
+  .staff-card{
+    background:#fff;border:5px solid var(--ink);
+    border-radius:16px;box-shadow:var(--shadow-lg);
+    overflow:hidden;position:relative;
+  }
+  .staff-card:nth-child(1){transform:rotate(-1deg);}
+  .staff-card:nth-child(2){transform:rotate(1deg);}
+  .staff-top{
+    display:grid;grid-template-columns:1fr 1.2fr;
+    gap:0;border-bottom:5px solid var(--ink);
+  }
+  .staff-photo{
+    background:
+      radial-gradient(circle at 50% 40%,var(--accent-yellow),transparent 70%),
+      var(--bg-paper);
+    aspect-ratio:1/1.1;
+    position:relative;overflow:hidden;
+    border-right:5px solid var(--ink);
+  }
+  .staff-photo::before{
+    content:"";position:absolute;inset:0;
+    background:url("./追加素材/背景素材/集中線たて.png") center/cover no-repeat;
+    opacity:.25;mix-blend-mode:multiply;
+  }
+  .staff-photo img{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;object-position:top;
+  }
+  .staff-name-block{
+    padding:20px 22px;display:flex;flex-direction:column;justify-content:center;
+    background:var(--accent-yellow);
+    background-image:url("./追加素材/背景素材/ドット.png");
+    background-size:300px;
+    background-blend-mode:multiply;
+  }
+  .staff-name{
+    font-family:'Reggae One',sans-serif;
+    font-size:2.2rem;line-height:1.1;
+  }
+  .staff-name-en{
+    font-family:'Bowlby One',sans-serif;
+    color:var(--accent-navy);font-size:.85rem;letter-spacing:.15em;
+    margin-bottom:6px;
+  }
+  .staff-role{
+    margin-top:10px;display:inline-block;
+    background:var(--ink);color:#fff;
+    padding:4px 14px;border-radius:30px;
+    font-family:'Bowlby One',sans-serif;font-size:.75rem;letter-spacing:.1em;
+    align-self:flex-start;
+  }
+  .staff-intro{
+    padding:22px 24px;font-size:.95rem;font-weight:700;
+    background:#fff5cc;border-bottom:3px dashed var(--ink);
+    white-space:pre-line;
+  }
+  .staff-profile{padding:24px;}
+  .profile-item{
+    margin-bottom:14px;
+  }
+  .profile-item:last-child{margin-bottom:0;}
+  .profile-label{
+    display:inline-block;
+    background:var(--accent-red);color:#fff;
+    font-family:'Reggae One',sans-serif;
+    padding:3px 14px;border-radius:30px;
+    font-size:.85rem;margin-bottom:6px;
+    border:2px solid var(--ink);
+  }
+  .profile-label.blue{background:var(--accent-blue);}
+  .profile-label.pink{background:var(--accent-pink);}
+  .profile-label.navy{background:var(--accent-navy);}
+  .profile-label.green{background:var(--accent-green);color:var(--ink);}
+  .profile-label.yellow{background:var(--accent-yellow);color:var(--ink);}
+  .profile-text{font-size:.9rem;line-height:1.6;padding-left:6px;white-space:pre-line;}
+
+  /* ============================
+     ORIGIN STORY
+     ============================ */
+  .origin{
+    background:var(--ink);color:#fff;
+    position:relative;overflow:hidden;
+  }
+  .origin::before{
+    content:"";position:absolute;inset:0;
+    background:url("./追加素材/背景素材/集中線たて.png") center/cover no-repeat;
+    opacity:.15;mix-blend-mode:screen;
+  }
+  .origin .sec-title{color:#fff;}
+  .origin .sec-title::before,.origin .sec-title::after{background:var(--accent-yellow);}
+  .origin .sec-num{color:var(--accent-yellow);}
+  .origin .sec-sub{color:#ccc;}
+  .origin-inner{
+    max-width:840px;margin:0 auto;
+    position:relative;z-index:2;
+  }
+  .origin-book{
+    background:#fffaf0;color:var(--ink);
+    border:5px solid var(--accent-yellow);
+    border-radius:20px;
+    padding:50px 40px;
+    box-shadow:var(--shadow-lg);
+    position:relative;
+  }
+  .origin-book::before{
+    content:"STORY";
+    position:absolute;top:-26px;left:30px;
+    background:var(--accent-red);color:#fff;
+    font-family:'Bowlby One',sans-serif;
+    padding:8px 22px;border:4px solid var(--ink);
+    box-shadow:var(--shadow-sm);
+    letter-spacing:.2em;
+  }
+  .origin-book p{
+    margin-bottom:1.3em;font-size:1rem;line-height:1.95;
+  }
+  /* drop-cap は使用しない（指示により通常文字サイズに統一） */
+  .origin-quote{
+    background:var(--accent-yellow);
+    border:3px solid var(--ink);
+    padding:18px 24px;border-radius:12px;
+    font-family:'Reggae One',sans-serif;
+    font-size:1.3rem;text-align:center;
+    box-shadow:var(--shadow-sm);
+    margin:30px 0;
+    transform:rotate(-1deg);
+  }
+  .origin-final{
+    text-align:center;margin-top:36px;
+    font-family:'Reggae One',sans-serif;
+    font-size:1.6rem;color:var(--accent-red);
+    line-height:1.5;
+  }
+
+  /* ============================
+     SALON ATMOSPHERE
+     ============================ */
+  .atmos{
+    background:var(--bg);
+    background-image:url("./追加素材/背景素材/ドット.png");
+    background-size:500px;
+    background-blend-mode:multiply;
+    position:relative;overflow:hidden;
+  }
+  .atmos-stage{
+    max-width:1240px;margin:0 auto;
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-auto-rows:90px;
+    gap:14px;
+  }
+  .atmos-photo{
+    position:relative;
+    background:#fff;
+    border:4px solid var(--ink);
+    border-radius:8px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    transition:.25s;
+  }
+  .atmos-photo:hover{
+    transform:scale(1.03) rotate(-1deg);
+    z-index:5;box-shadow:0 0 0 5px var(--accent-yellow), var(--shadow-lg);
+  }
+  .atmos-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .atmos-photo .caption{
+    position:absolute;left:8px;bottom:8px;
+    background:var(--ink);color:#fff;
+    font-family:'Bowlby One',sans-serif;
+    font-size:.7rem;padding:4px 10px;border-radius:30px;
+    letter-spacing:.1em;
+  }
+  .atmos-photo.tilt-l{transform:rotate(-2deg);}
+  .atmos-photo.tilt-r{transform:rotate(2deg);}
+  .a1{grid-column:span 7;grid-row:span 4;}
+  .a2{grid-column:span 5;grid-row:span 3;}
+  .a3{grid-column:span 5;grid-row:span 3;}
+  .a4{grid-column:span 4;grid-row:span 3;}
+  .a5{grid-column:span 4;grid-row:span 3;}
+  .a6{grid-column:span 4;grid-row:span 3;}
+  .a7{grid-column:span 12;grid-row:span 3;}
+  .atmos-floating-bubble{
+    position:absolute;z-index:6;
+    font-family:'Reggae One',sans-serif;
+    background:var(--accent-yellow);
+    border:4px solid var(--ink);
+    padding:10px 18px;border-radius:30px;
+    box-shadow:var(--shadow-sm);
+    font-size:.95rem;letter-spacing:.05em;
+    transform:rotate(-4deg);
+  }
+  .b1{top:-26px;left:-10px;background:var(--accent-pink);color:#fff;}
+  .b2{bottom:-22px;right:20px;background:var(--accent-blue);color:#fff;}
+
+  /* ============================
+     ACCESS
+     ============================ */
+  .access{background:var(--bg-paper);}
+  .access-grid{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:30px;
+  }
+  .map-wrap{
+    border:4px solid var(--ink);border-radius:14px;
+    overflow:hidden;box-shadow:var(--shadow);
+    background:#eee;min-height:420px;position:relative;
+  }
+  .map-wrap iframe{width:100%;height:100%;min-height:420px;border:0;display:block;}
+  .info-card{
+    background:#fff;border:4px solid var(--ink);
+    border-radius:14px;box-shadow:var(--shadow);
+    padding:30px;position:relative;
+  }
+  .info-card h3{
+    font-family:'Reggae One',sans-serif;
+    font-size:1.6rem;margin-bottom:20px;
+    border-bottom:3px dashed var(--ink);padding-bottom:14px;
+  }
+  .info-table{width:100%;border-collapse:collapse;}
+  .info-table th,.info-table td{
+    padding:11px 0;border-bottom:2px dotted #ccc;
+    font-size:.95rem;text-align:left;vertical-align:top;
+  }
+  .info-table th{
+    width:96px;font-family:'Reggae One',sans-serif;
+    color:var(--accent-red);font-weight:400;
+  }
+  .info-table td{font-weight:700;}
+  .info-table td a{color:var(--accent-navy);text-decoration:underline;}
+
+  /* ============================
+     FINAL CTA
+     ============================ */
+  .cta-final{
+    position:relative;
+    padding:130px 24px;text-align:center;color:#fff;
+    background:var(--accent-red);
+    background-image:url("./追加素材/背景素材/ドット.png");
+    background-size:500px;
+    background-blend-mode:multiply;
+    overflow:hidden;
+  }
+  .cta-final::before{
+    content:"";position:absolute;inset:0;
+    background:url("./追加素材/背景素材/集中線横.png") center/cover no-repeat;
+    opacity:.35;mix-blend-mode:screen;
+  }
+  .cta-final-inner{position:relative;z-index:2;max-width:780px;margin:0 auto;}
+  .cta-final h2{
+    font-family:'Reggae One',sans-serif;
+    font-size:clamp(2rem,6vw,3.6rem);
+    line-height:1.15;
+    text-shadow:5px 5px 0 var(--ink);
+    margin-bottom:20px;
+  }
+  .cta-final .lead{
+    font-weight:900;font-size:1.1rem;
+    background:rgba(0,0,0,.45);
+    padding:14px;border-radius:8px;
+    margin-bottom:30px;display:inline-block;
+  }
+  .cta-final .cta-row{justify-content:center;margin-bottom:30px;}
+  .cta-final .btn-call{background:var(--accent-yellow);color:var(--ink);}
+  .cta-final .btn-dm{background:#fff;color:var(--ink);}
+  .social-row{
+    margin-top:24px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  }
+  .social-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#fff;color:var(--ink);
+    padding:13px 22px;border-radius:50px;
+    border:4px solid var(--ink);
+    text-decoration:none;font-weight:900;
+    box-shadow:var(--shadow-sm);
+    transition:.15s;font-size:.9rem;
+  }
+  .social-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);}
+  .social-btn svg{width:20px;height:20px;}
+  .social-btn.insta{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;}
+  .social-btn.x{background:var(--ink);color:#fff;}
+  .social-btn.insta-sub{background:#fff;color:var(--ink);}
+
+  /* ============================
+     FOOTER
+     ============================ */
+  footer{
+    background:var(--ink);color:#fff;padding:50px 24px 30px;
+    position:relative;z-index:3;
+  }
+  .foot-inner{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;
+  }
+  .foot-brand .logo{margin-bottom:14px;}
+  .foot-brand p{font-size:.85rem;color:#aaa;line-height:1.8;}
+  .foot-col h4{
+    font-family:'Reggae One',sans-serif;
+    color:var(--accent-yellow);
+    font-size:1rem;margin-bottom:14px;
+    letter-spacing:.05em;
+  }
+  .foot-col ul{list-style:none;display:grid;gap:8px;}
+  .foot-col a{color:#ddd;text-decoration:none;font-size:.9rem;}
+  .foot-col a:hover{color:var(--accent-yellow);text-decoration:underline;}
+  .foot-bottom{
+    max-width:1180px;margin:36px auto 0;
+    padding-top:22px;border-top:2px dashed #444;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.8rem;color:#888;flex-wrap:wrap;gap:14px;
+  }
+
+  /* ============================
+     日本語見出し統一 ─ Zen Kaku Gothic New（900）
+     ※英字（IGGY/MENU/CHAPTERなどの英ラベル）はコミック調を維持、
+     　日本語が入る箇所だけゼンカクゴシックに揃える
+     ============================ */
+  .cta-primary h2,
+  .sec-title,
+  .concept-title,
+  .concept-body,
+  .menu-row .name,
+  .menu-note,
+  .staff-name,
+  .staff-intro,
+  .profile-label,
+  .profile-text,
+  .origin-quote,
+  .origin-final,
+  .origin-book,
+  .atmos-floating-bubble,
+  .info-table th,
+  .info-table td,
+  .info-card h3,
+  .cta-final h2,
+  .cta-final .lead,
+  .btn-call,
+  .btn-dm,
+  .nav-cta,
+  .nav-links a,
+  .foot-col h4,
+  .foot-bottom,
+  .pop-tag,
+  .logo-text small {
+    font-family: 'Zen Kaku Gothic New', sans-serif !important;
+  }
+  .cta-primary h2,
+  .sec-title,
+  .concept-title,
+  .staff-name,
+  .origin-final,
+  .cta-final h2 {
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  .menu-row .name,
+  .profile-label,
+  .info-table th,
+  .atmos-floating-bubble,
+  .origin-quote {
+    font-weight: 900;
+  }
+
+  /* ============================
+     RESPONSIVE
+     ============================ */
+  @media (max-width: 960px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .staff-grid{grid-template-columns:1fr;}
+    .staff-top{grid-template-columns:1fr 1fr;}
+    .access-grid{grid-template-columns:1fr;}
+    .foot-inner{grid-template-columns:1fr 1fr;}
+    .atmos-stage{
+      grid-template-columns:repeat(6,1fr);
+      grid-auto-rows:80px;
+    }
+    .a1{grid-column:span 6;grid-row:span 4;}
+    .a2,.a3{grid-column:span 6;grid-row:span 3;}
+    .a4,.a5,.a6{grid-column:span 3;grid-row:span 3;}
+    .a7{grid-column:span 6;grid-row:span 3;}
+  }
+  @media (max-width: 600px){
+    .sec-pad{padding:70px 18px;}
+    .staff-top{grid-template-columns:1fr;}
+    .staff-photo{aspect-ratio:4/3;border-right:none;border-bottom:5px solid var(--ink);}
+    .foot-inner{grid-template-columns:1fr;}
+    .menu-row .name{font-size:1rem;}
+    .menu-row .price{font-size:1.2rem;}
+    .origin-book{padding:34px 22px;}
+    .tel-num{font-size:1.6rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================
+     HEADER NAV
+     ========================================= -->
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <img src="./追加素材/サイト左上ロゴ/美容院ロゴ.png" alt="IGGY">
+      <span class="logo-text">IGGY<small>美容室イギー</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#concept">CONCEPT</a></li>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#staff">STAFF</a></li>
+      <li><a href="#origin">STORY</a></li>
+      <li><a href="#atmos">SALON</a></li>
+      <li><a href="#access">ACCESS</a></li>
+    </ul>
+    <a href="tel:046-240-7370" class="nav-cta">📞 046-240-7370</a>
+    <button class="nav-toggle" aria-label="menu">☰</button>
+  </div>
+</header>
+
+<!-- =========================================
+     HERO ─ 画像は被せず、そのまま見せる
+     ========================================= -->
+<section class="hero">
+  <div class="hero-frame">
+    <img src="./追加素材/ヒーロー画像/美容院.png" alt="美容室IGGY ─ 予約不要の美容室">
+  </div>
+</section>
+
+<!-- =========================================
+     CTA PRIMARY
+     ========================================= -->
+<section id="cta" class="cta-primary">
+  <div class="cta-primary-inner">
+    <h2>予約は不要です。</h2>
+    <p class="lead">スキマ時間にフラッと寄れる、街の美容室。</p>
+    <div class="cta-row">
+      <a href="tel:046-240-7370" class="btn-call">
+        📞 お電話でお問い合わせ
+      </a>
+      <a href="https://www.instagram.com/shingo0193/" target="_blank" rel="noopener" class="btn-dm">
+        📩 InstagramのDM
+      </a>
+    </div>
+    <div class="tel-num">
+      046-240-7370
+      <small>お問い合わせはお電話 or DMにて</small>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     CONCEPT
+     ========================================= -->
+<section id="concept" class="concept">
+  <div class="concept-inner">
+    <h2 class="concept-title">
+      気<em>ガル</em>に、<br>
+      気<em>ラク</em>に、<br>
+      <em>キレイ</em>に。
+    </h2>
+    <p class="concept-body">
+      リーズナブルな料金で、<br>
+      高品質かつスピーディーにお仕上げします。
+    </p>
+    <div class="concept-tags">
+      <span class="pop-tag">予約不要</span>
+      <span class="pop-tag pink">高品質</span>
+      <span class="pop-tag blue">スピーディー</span>
+      <span class="pop-tag red">リーズナブル</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     MENU
+     ========================================= -->
+<section id="menu" class="menu sec-pad">
+  <div class="sec-head">
+    <span class="sec-num">MENU</span>
+    <h2 class="sec-title">メニュー</h2>
+    <p class="sec-sub">— 全メニュー税込価格 —</p>
+  </div>
+
+  <div class="container">
+
+    <!-- CUT -->
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <span class="menu-cat-label">CUT</span>
+        <span class="menu-cat-line"></span>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="name">大人カット</span><span class="price">¥1,980<small>税込</small></span></div>
+        <div class="menu-row"><span class="name">学生さまカット</span><span class="price">¥1,650<small>税込</small></span></div>
+        <div class="menu-row"><span class="name">お子さまカット</span><span class="price">¥1,430<small>税込</small></span></div>
+        <div class="menu-row"><span class="name">前髪カット</span><span class="price">¥550<small>税込</small></span></div>
+      </div>
+    </div>
+
+    <!-- PERM -->
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <span class="menu-cat-label pink">PERM</span>
+        <span class="menu-cat-line"></span>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="name">パーマ</span><span class="price">¥4,950<small>税込</small></span></div>
+      </div>
+    </div>
+
+    <!-- COLOR -->
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <span class="menu-cat-label red">COLOR</span>
+        <span class="menu-cat-line"></span>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="name">カラーリング（根元染め3cmまで）</span><span class="price">¥3,850<small>税込</small></span></div>
+        <div class="menu-row"><span class="name">カラーリング（全体染め）</span><span class="price">¥4,950<small>税込</small></span></div>
+        <div class="menu-row"><span class="name">マニキュア</span><span class="price">¥4,950<small>税込</small></span></div>
+        <div class="menu-row"><span class="name">持ち込むヘアカラー</span><span class="price">¥2,310<small>税込</small></span></div>
+      </div>
+    </div>
+
+    <!-- OTHER -->
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <span class="menu-cat-label blue">OTHER</span>
+        <span class="menu-cat-line"></span>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="name">トリートメント</span><span class="price">¥1,650<small>税込</small></span></div>
+        <div class="menu-row"><span class="name">シャンプー</span><span class="price">¥550<small>税込</small></span></div>
+      </div>
+      <p class="menu-note">※シャンプーのみのご利用の場合、¥1,100税込となります。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================
+     STAFF
+     ========================================= -->
+<section id="staff" class="staff sec-pad">
+  <div class="sec-head">
+    <span class="sec-num">STAFF</span>
+    <h2 class="sec-title">スタッフ紹介</h2>
+  </div>
+
+  <div class="staff-grid container">
+
+    <!-- 佐々木さん -->
+    <article class="staff-card">
+      <div class="staff-top">
+        <div class="staff-photo">
+          <img src="./追加素材/スタッフ紹介/佐々木さん.png" alt="佐々木さん">
+        </div>
+        <div class="staff-name-block">
+          <span class="staff-name-en">SASAKI</span>
+          <h3 class="staff-name">佐々木さん</h3>
+          <span class="staff-role">OWNER STYLIST</span>
+        </div>
+      </div>
+      <p class="staff-intro">美容室イギーのオーナー！
+
+カレーとコーラが大好きなおじさん🐶✨
+漫画ばっかり読んでると、
+こういう大人になっちゃいますよ📕
+
+男性のカットもおまかせください✂️</p>
+
+      <div class="staff-profile">
+        <div class="profile-item">
+          <span class="profile-label">好きな食べ物</span>
+          <div class="profile-text">・CoCo壱番屋のカレーライス🍛</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label blue">趣味</span>
+          <div class="profile-text">50ccのバイクいじり🛵</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label pink">好きな色</span>
+          <div class="profile-text">・赤
+・青</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label yellow">星座</span>
+          <div class="profile-text">しし座🦁</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label green">得意なこと</span>
+          <div class="profile-text">パーマ👩🏻‍🦱</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label navy">好きな漫画</span>
+          <div class="profile-text">・ジョジョ
+・北斗の拳
+・バキ
+・頭文字D
+・特攻の拓</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ゆうきさん -->
+    <article class="staff-card">
+      <div class="staff-top">
+        <div class="staff-photo">
+          <img src="./追加素材/スタッフ紹介/ゆうきさん.png" alt="ゆうきさん">
+        </div>
+        <div class="staff-name-block" style="background:var(--accent-pink);color:#fff;">
+          <span class="staff-name-en" style="color:#fff;">YUKI</span>
+          <h3 class="staff-name">ゆうきさん✨</h3>
+          <span class="staff-role">STYLIST</span>
+        </div>
+      </div>
+      <p class="staff-intro">ちびっ子に人気のお姉さん🐶
+
+カット、カラー、パーマ、
+なんでも得意でございます✂️
+お洋服をホメてあげると喜びます✨</p>
+
+      <div class="staff-profile">
+        <div class="profile-item">
+          <span class="profile-label">好きな食べ物</span>
+          <div class="profile-text">チーズ牛丼🧀</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label blue">趣味</span>
+          <div class="profile-text">お洋服を買うこと👗</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label pink">好きな色</span>
+          <div class="profile-text">ペールグリーン</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label yellow">星座</span>
+          <div class="profile-text">牡羊座🐏</div>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label green">得意なこと</span>
+          <div class="profile-text">おこさまカット✂️</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- =========================================
+     ORIGIN STORY ─ お店の名前の由来
+     ========================================= -->
+<section id="origin" class="origin sec-pad">
+  <div class="sec-head">
+    <span class="sec-num">STORY</span>
+    <h2 class="sec-title">お店の名前の由来</h2>
+    <p class="sec-sub">— A long, long story about a dog. —</p>
+  </div>
+
+  <div class="origin-inner">
+    <div class="origin-book">
+      <p>もともとは子供の頃に読んだ漫画「ジョジョの奇妙な冒険」に「イギー」という犬のキャラクターがおりまして、そこから取った名前を愛犬に名付けていました。</p>
+
+      <p>愛犬イギーは奥さんの言うことはとてもよく聞くのですが、飼い主の僕のことは多分お友達と思っていました（笑）。<br>
+      でも悪い気はしなかったですね（笑）。<br>
+      僕のお話をよく聞いてくれる良いお友達。<br>
+      将来はこの子を看板犬にして美容室を開いたらウケそうだなぁ、そんなことを考えた時がありました（笑）。</p>
+
+      <p>当時はまだ漠然としか考えていませんでした。「ゆくゆくは」くらいに。</p>
+
+      <p>ですが…</p>
+
+      <p>ある日突然訪れた長い長いコロナの時代。<br>
+      情勢的にお店を出すことが現実的ではなく、「コロナが明けたらいつかは」なんて考えていました。</p>
+
+      <div class="origin-quote">イギーよ、長生きしてくれ。</div>
+
+      <p>だけどどうやら人間も犬も、必ず平等に年を取っていくそうです。<br>
+      少しずつ少しずつ、走る速さもご飯を食べる速さも、ゆっくりゆっくりになりました。<br>
+      正直、老犬になってからは可愛さがさらにぶち上がりました（笑）。</p>
+
+      <p>もう別に無理してお店を出す必要もないな、残りの人生（犬生？）楽しく過ごしてくれればそれでいいや。<br>
+      楽観的な僕はそう考えていました。</p>
+
+      <p>そして3年前の冬、僕の愛犬イギーはお空へ遊びに行きました。</p>
+
+      <p>また僕と奥さん2人での生活に戻りました。<br>
+      イギーの思い出はたくさんできました。去年12歳。イギーよ、おつかれ。</p>
+
+      <p>そんな生活がしばらく続きましたが、家庭の事情で長年勤めた仕事を辞めることになりました。14年くらいお世話になった美容室、ありがとうございました。</p>
+
+      <p>そうだ、家の用事が片付いて落ち着いたら、今こそお店を出してみようかな。コロナも終わったみたいだし。</p>
+
+      <p>イギーが元気だった頃に一緒に遊びに行った場所で、ふと思ったのでした。</p>
+
+      <p>そこからは超超急ピッチ、物件探しから工事まで、まさに怒涛の2025年夏でした。自分の行動力に自分でちょっと驚きました。</p>
+
+      <p>完成が近づいた頃、奥さんが僕に聞きました。「お店の名前はどうするの？」僕はニヤニヤしながら答えました。</p>
+
+      <div class="origin-final">「うん、お店の名前は<br>もう決めてある。」</div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     SALON ATMOSPHERE
+     ========================================= -->
+<section id="atmos" class="atmos sec-pad">
+  <div class="sec-head">
+    <span class="sec-num">SALON</span>
+    <h2 class="sec-title">お店の雰囲気</h2>
+  </div>
+
+  <div class="atmos-stage container">
+    <div class="atmos-floating-bubble b2">漫画読み放題📚</div>
+
+    <div class="atmos-photo a1 tilt-l">
+      <img src="./追加素材/サロンの雰囲気/1.png" alt="店内全景">
+      <span class="caption">STORE FRONT</span>
+    </div>
+    <div class="atmos-photo a2 tilt-r">
+      <img src="./追加素材/サロンの雰囲気/2.png" alt="施術スペース">
+      <span class="caption">SEAT</span>
+    </div>
+    <div class="atmos-photo a3 tilt-l">
+      <img src="./追加素材/サロンの雰囲気/ChatGPT Image 2026年5月23日 16_48_59 (3).png" alt="シャンプー台">
+      <span class="caption">SHAMPOO</span>
+    </div>
+    <div class="atmos-photo a4 tilt-r">
+      <img src="./追加素材/サロンの雰囲気/ChatGPT Image 2026年5月23日 16_48_59 (4).png" alt="セット面">
+      <span class="caption">SET</span>
+    </div>
+    <div class="atmos-photo a5 tilt-l">
+      <img src="./追加素材/サロンの雰囲気/ChatGPT Image 2026年5月23日 16_48_59 (5).png" alt="漫画コーナー">
+      <span class="caption">COMIC</span>
+    </div>
+    <div class="atmos-photo a6 tilt-r">
+      <img src="./追加素材/サロンの雰囲気/ChatGPT Image 2026年5月23日 16_49_00 (6).png" alt="カウンター">
+      <span class="caption">COUNTER</span>
+    </div>
+    <div class="atmos-photo a7 tilt-l">
+      <img src="./追加素材/サロンの雰囲気/ChatGPT Image 2026年5月23日 16_49_00 (7).png" alt="サロン奥">
+      <span class="caption">BACK ROOM</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     ACCESS
+     ========================================= -->
+<section id="access" class="access sec-pad">
+  <div class="sec-head">
+    <span class="sec-num">ACCESS</span>
+    <h2 class="sec-title">アクセス</h2>
+    <p class="sec-sub">— Come and find us. —</p>
+  </div>
+
+  <div class="access-grid container">
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%B5%B7%E8%80%81%E5%90%8D%E5%B8%82%E6%9D%89%E4%B9%85%E4%BF%9D%E5%8C%97%EF%BC%94%E4%B8%81%E7%9B%AE%EF%BC%93%E2%88%92%EF%BC%91%EF%BC%95&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+    <div class="info-card">
+      <h3>SHOP INFO</h3>
+      <table class="info-table">
+        <tr><th>店名</th><td>美容室IGGY（イギー）</td></tr>
+        <tr><th>住所</th><td>〒243-0410<br>神奈川県海老名市杉久保北4丁目3-15<br>サンフレール 店舗1階<br><a href="https://maps.app.goo.gl/6YKqGjMpXUyQ8vzi7" target="_blank" rel="noopener">📍 Google Mapsで開く</a></td></tr>
+        <tr><th>TEL</th><td><a href="tel:046-240-7370">046-240-7370</a></td></tr>
+        <tr><th>営業時間</th><td>9:30 〜 19:00</td></tr>
+        <tr><th>定休日</th><td>不定休</td></tr>
+        <tr><th>駐車場</th><td>あり（20台）</td></tr>
+        <tr><th>予約</th><td>不要（お問い合わせはお電話 or DMにて）</td></tr>
+      </table>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+        <span class="pop-tag">予約不要</span>
+        <span class="pop-tag pink">駐車場20台</span>
+        <span class="pop-tag blue">海老名市</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     FINAL CTA + SNS
+     ========================================= -->
+<section class="cta-final">
+  <div class="cta-final-inner">
+    <h2>気が向いたら、<br>フラッと立ち寄ってください。</h2>
+    <p class="lead">予約不要 ／ 9:30〜19:00 ／ 駐車場20台</p>
+    <div class="cta-row">
+      <a href="tel:046-240-7370" class="btn-call">📞 046-240-7370</a>
+      <a href="https://www.instagram.com/shingo0193/" target="_blank" rel="noopener" class="btn-dm">📩 InstagramのDMでお問い合わせ</a>
+    </div>
+
+    <div class="social-row">
+      <a href="https://www.instagram.com/shingo0193/" target="_blank" rel="noopener" class="social-btn insta">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 00-2.12 1.38A5.86 5.86 0 00.63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.73 1.46 1.38 2.12a5.86 5.86 0 002.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 002.12-1.38 5.86 5.86 0 001.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 00-1.38-2.12A5.86 5.86 0 0019.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.17 6.17 0 0012 5.84zm0 10.16A4 4 0 1116 12a4 4 0 01-4 4zm6.4-11.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg>
+        Instagram メイン
+      </a>
+      <a href="https://www.instagram.com/iggy0193/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnJcmtqqr0joSpuzQPVX3AUp6KqN4ZbZhWIuHhOnufV9UphVl29lcpckNMIHU_aem_b90AlfAfZs8FPgr0zl3Gnw" target="_blank" rel="noopener" class="social-btn insta-sub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 00-2.12 1.38A5.86 5.86 0 00.63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.73 1.46 1.38 2.12a5.86 5.86 0 002.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 002.12-1.38 5.86 5.86 0 001.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 00-1.38-2.12A5.86 5.86 0 0019.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.17 6.17 0 0012 5.84zm0 10.16A4 4 0 1116 12a4 4 0 01-4 4zm6.4-11.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg>
+        Instagram サブ
+      </a>
+      <a href="https://x.com/iggy_0613?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener" class="social-btn x">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X (Twitter)
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     FOOTER
+     ========================================= -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a href="#" class="logo">
+        <img src="./追加素材/サイト左上ロゴ/美容院ロゴ.png" alt="IGGY">
+        <span class="logo-text">IGGY<small>美容室イギー</small></span>
+      </a>
+      <p style="margin-top:14px;">
+        〒243-0410<br>
+        神奈川県海老名市杉久保北4丁目3-15<br>
+        サンフレール 店舗1階<br>
+        TEL: 046-240-7370<br>
+        営業時間: 9:30〜19:00 ／ 定休日: 不定休
+      </p>
+    </div>
+    <div class="foot-col">
+      <h4>MENU</h4>
+      <ul>
+        <li><a href="#concept">CONCEPT</a></li>
+        <li><a href="#menu">MENU</a></li>
+        <li><a href="#staff">STAFF</a></li>
+        <li><a href="#origin">STORY</a></li>
+        <li><a href="#atmos">SALON</a></li>
+        <li><a href="#access">ACCESS</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>FOLLOW</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/shingo0193/" target="_blank" rel="noopener">Instagram (メイン)</a></li>
+        <li><a href="https://www.instagram.com/iggy0193/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnJcmtqqr0joSpuzQPVX3AUp6KqN4ZbZhWIuHhOnufV9UphVl29lcpckNMIHU_aem_b90AlfAfZs8FPgr0zl3Gnw" target="_blank" rel="noopener">Instagram (サブ)</a></li>
+        <li><a href="https://x.com/iggy_0613?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener">X (Twitter)</a></li>
+        <li><a href="tel:046-240-7370">電話する</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 美容室IGGY. All rights reserved.</span>
+    <span>気ガルに、気ラクに、キレイに。</span>
+  </div>
+</footer>
+
+<script>
+  // モバイルナビ
+  const toggle=document.querySelector('.nav-toggle');
+  const links=document.querySelector('.nav-links');
+  toggle?.addEventListener('click',()=>{
+    if(links.style.display==='flex'){links.style.display='';}
+    else{
+      links.style.display='flex';
+      links.style.flexDirection='column';
+      links.style.position='absolute';
+      links.style.top='100%';
+      links.style.left='0';links.style.right='0';
+      links.style.background='var(--ink)';
+      links.style.padding='12px';
+    }
+  });
+
+  // セクションフェードイン
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.opacity=1;
+        e.target.style.transform='translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.10});
+  document.querySelectorAll('section').forEach(s=>{
+    s.style.opacity=0;
+    s.style.transform='translateY(24px)';
+    s.style.transition='opacity .8s ease, transform .8s ease';
+    io.observe(s);
+  });
+</script>
+
+</body>
+</html>
